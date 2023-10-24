@@ -11,6 +11,13 @@ MWDK must be listed under the `dependencies` section of your widget's `package.j
   }
 ```
 
+Additionally, the following entries must be added to the `scripts` section of your widget's `package.json`:
+```
+"start": "mwdk-start",
+"build": "mwdk-build-prod",
+"build-dev": "mwdk-build-dev",
+```
+
 Note that this is a **required** dependency of all Materia widgets.
 
 #### NPM vs Yarn
@@ -31,5 +38,5 @@ Visit the [Developing Materia Widgets](https://ucfopen.github.io/Materia-Docs/de
 
 ## Updating from MWDK versions < 3.0
 
-Visit our page detailing the changes required to implement MWDK v3.x in your widget.
+Visit [our page detailing the changes](https://github.com/ucfopen/Materia-Widget-Dev-Kit/wiki/Updating-MWDK-to-v3.x) required to implement MWDK v3.x in your widget.
 
