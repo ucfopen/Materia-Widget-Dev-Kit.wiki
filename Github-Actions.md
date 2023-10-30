@@ -1,6 +1,6 @@
 Below are copies of the two GitHub actions files that should be included in each widget repository: `tests.yml` and `release-build.yml`. Both workflow files should be placed in the `.github/workflows` directory of your widget.
 
-### tests.yml
+### test.yml
 ```
 name: Run Tests
 on: [push, pull_request]
@@ -42,7 +42,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v5
+      uses: actions/checkout@v4
 
     - name: Test and build with node ${{ matrix.node-version }}
       uses: actions/setup-node@v3
