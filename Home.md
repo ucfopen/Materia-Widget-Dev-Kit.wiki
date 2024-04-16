@@ -28,6 +28,10 @@ While both may work, we do not maintain a NPM lockfile (`package-lock.json or `n
 
 Run `yarn start` in the widget's root directory. The widget will be available at `localhost:8118`.
 
+To change the port, update `process.env.PORT` by running `export PORT=1234` before `yarn start`. 
+
+The default node environment is development. If you wish to change this to production, you may set `process.env.NODE_ENV` in a similar fashion by running `export NODE_ENV=production` before `yarn start`.
+
 ### Installing to Materia
 
 Use the **Download Package** option on either the Player or Creator page to either download a compiled `.wigt` file locally (it's just a .zip file, but renamed) or install directly to your local instance of Materia. This requires a currently running local instance of Materia in Docker.
@@ -40,3 +44,9 @@ Visit the [Developing Materia Widgets](https://ucfopen.github.io/Materia-Docs/de
 
 Visit [our page detailing the changes](https://github.com/ucfopen/Materia-Widget-Dev-Kit/wiki/Updating-MWDK-to-v3.x) required to implement MWDK v3.x in your widget.
 
+## Widget URLs
+As of MWDK v3.0.0, you can access your widget using the same urls as Materia. 
+
+Creator: `/mwdk/widgets/1-mwdk/create`
+
+Player: `/mwdk/player/`
