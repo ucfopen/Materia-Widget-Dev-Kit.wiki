@@ -1,6 +1,6 @@
 # Materia Widget Development Kit
 
-The MWDK is an NPM package that allows developers to make widgets independent of the [Materia platform](https://github.com/ucfopen/Materia), with live reloading and a handful of additional features to facilitate faster development. Additional documentation related to the MWDK's features itself is available on the [docs](https://ucfopen.github.io/Materia-Docs/develop/materia-widget-development-kit.html).
+The MWDK is an NPM package that allows developers to make widgets independent of the [Materia platform](https://github.com/ucfopen/Materia), with live reloading and a handful of additional features to facilitate faster development. Additional documentation related to the MWDK's features are available on the [docs site](https://ucfopen.github.io/Materia-Docs/develop/materia-widget-development-kit.html).
 
 ### Installation
 To install MWDK, run `yarn add materia-widget-development-kit`
