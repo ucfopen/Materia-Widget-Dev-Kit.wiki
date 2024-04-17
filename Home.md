@@ -37,7 +37,7 @@ The default node environment is development. If you wish to change this to produ
 
 ### Installing to Materia
 
-Use the **Download Package** option on either the Player or Creator page to either download a compiled `.wigt` file locally (it's just a .zip file, but renamed) or install directly to your local instance of Materia. This requires a currently running local instance of Materia in Docker.
+Use the **Download Package** option on either the Player or Creator page to either download a compiled `.wigt` file locally (it's just a .zip file, but renamed) or install directly to your local instance of Materia. This requires a currently running [local instance of Materia](https://github.com/ucfopen/Materia) in Docker.
 
 ## Widget Authoring
 
