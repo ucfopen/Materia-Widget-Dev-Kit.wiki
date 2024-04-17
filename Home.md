@@ -3,8 +3,9 @@
 The MWDK is designed to allow widgets to be developed independent of the [Materia platform](https://github.com/ucfopen/Materia), with live reloading and a handful of additional features to facilitate faster development. Additional documentation related to Materia itself is available on the Materia repo.
 
 ### Installation
+To install MWDK, run `yarn add materia-widget-development-kit`
 
-MWDK must be listed under the `dependencies` section of your widget's `package.json`:
+MWDK should then be listed under the `dependencies` section of your widget's `package.json`:
 ```
 "dependencies": {
     "materia-widget-development-kit": "3.0.0"
