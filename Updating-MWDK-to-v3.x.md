@@ -2,6 +2,8 @@
 
 MWDK v3 uses webpack 5 and express to host the dev kit locally. As before, a widget must implement a `webpack.config.js` with specific configurations required for it to compile, as well as the requisite script entries in the `package.json`.
 
+MWDK v3 also uses Node v16.
+
 ### Changes to package.json
 
 The dev kit must be listed as a dependency (NOT a dev dependency!):
