@@ -26,7 +26,9 @@ The `scripts` section must implement the following:
 
 ### Changes to webpack.config.js
 
-The `entries` section has been modified. Now, entry indexes are simplified to `player`, `creator`, and `scoreScreen` respectively. Including guide files is no longer required. For example, this is the `entries` object for Enigma:
+The `entries` section has been modified. Now, entry indexes are simplified to `player`, `creator`, and `scoreScreen` respectively. Including guide files is no longer required. Include only entries that have HTML files (except for markdown files). Include the HTML file as the first element, then include any necessary JS and CSS after.
+
+For example, this is the `entries` object for Enigma:
 
 Previously:
 ```
@@ -82,6 +84,26 @@ const entries = {
 	]
 }
 ```
+
+Addtionally, you may need to remove the following rules from ``moduleRules``, if applicable: ``rules.loadAndCompileMarkdown`` and``rules.loadAndPrefixCSS``.
+
+### Changes to CSS
+Either include CSS inside your JS files for Webpack to recognize them, or include them in your `entries` object.
+
+Use absolute urls for assets like loading fonts
+<img width="586" alt="image" src="https://github.com/ucfopen/Materia-Widget-Dev-Kit/assets/46247315/61ceaa96-a7e7-40ce-a1e7-31f212f6fe00">
+
+### AngularJS Widgets
+
+AngularJS widgets may encounter an angular injection error. This usually only occurs with widgets that have directives, services, and controllers loaded in separate files. There are two ways to fix this. One way is to set up the directives, controllers, and services in a single file. The other, more difficult way is to manually bootstrap the angular modules: 
+
+1. Remove ``ng-app`` from body or HTML tags.
+2. Move the main scripts such as ``player.js`` and ``creator.js`` to the end of the body tag
+3. Inside the files declaring the angular modules, remove the variable declaration when initially declaring the module. For example, the matching widget would look like:
+![image](https://github.com/ucfopen/Materia-Widget-Dev-Kit/assets/46247315/d10d1b62-f412-4add-9252-74fffe61b467)
+4. At the very end of the last file in the respective webpack entry, manually start the module with the command: ``angular.bootstrap(document, ['your-module-name-here'])``. The example above would look like: 
+![image](https://github.com/ucfopen/Materia-Widget-Dev-Kit/assets/46247315/7b3413e6-70db-4ac0-b905-b4eaf5731e31)
+
 
 ### Github workflows
 
