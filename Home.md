@@ -6,7 +6,7 @@ The MWDK is an NPM package that allows developers to make widgets independent of
 - Node v16 or later
 - Yarn
 
-### Installation
+## Installation
 
 To install MWDK, run:
 ```yarn add materia-widget-development-kit```
@@ -24,14 +24,17 @@ Additionally, the following entries must be added to the `scripts` section of yo
 "build": "mwdk-build-prod",
 "build-dev": "mwdk-build-dev",
 ```
+- mwdk-start: This starts the Express server in development mode.
+- mwdk-build-prod: This builds webpack in production mode. See the output in /build folder.
+- mwdk-build-dev: This builds webpack in development mode. See the output in /build folder.
 
 Note that this is a **required** dependency of all Materia widgets.
 
-#### NPM vs Yarn
+### NPM vs Yarn
 
 While both may work, we do not maintain a NPM lockfile (`package-lock.json` or `npm-shrinkwrap.json`) in the repo. Therefore, we recommend using yarn.
 
-### Starting your widget
+## Starting your widget
 
 Run `yarn start` in the widget's root directory. The widget will be available at `localhost:8118`.
 
@@ -39,7 +42,7 @@ To change the port, update `process.env.PORT` by running `export PORT=1234` befo
 
 The default node environment is development. If you wish to change this to production, you may set `process.env.NODE_ENV` in a similar fashion by running `export NODE_ENV=production` before `yarn start`.
 
-### Installing to Materia
+## Installing to Materia
 
 Use the **Download Package** option on either the Player or Creator page to either download a compiled `.wigt` file locally (it's just a .zip file, but renamed) or install directly to your local instance of Materia. This requires a currently running [local instance of Materia](https://github.com/ucfopen/Materia) in Docker.
 
