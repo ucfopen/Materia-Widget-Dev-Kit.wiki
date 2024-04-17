@@ -17,6 +17,7 @@ MWDK should then be listed under the `dependencies` section of your widget's `pa
     "materia-widget-development-kit": "3.0.0"
   }
 ```
+Note that this is a **required** dependency of all Materia widgets.
 
 Additionally, the following entries must be added to the `scripts` section of your widget's `package.json`:
 ```
@@ -27,8 +28,6 @@ Additionally, the following entries must be added to the `scripts` section of yo
 - mwdk-start: This starts the Express server in development mode.
 - mwdk-build-prod: This builds webpack in production mode. See the output in /build folder.
 - mwdk-build-dev: This builds webpack in development mode. See the output in /build folder.
-
-Note that this is a **required** dependency of all Materia widgets.
 
 ### NPM vs Yarn
 
