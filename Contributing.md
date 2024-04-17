@@ -22,7 +22,7 @@
 
 The MWDK uses the following technologies:
 
-* Express.js for the server and ``webpack-dev-middleware`` for compiling and viewing assets
+* Express.js for the server and [webpack-dev-middleware](https://github.com/webpack/webpack-dev-middleware) for compiling and viewing assets
 * [Handlebars](https://www.npmjs.com/package/hbs) view engine for rendering .hbs template files. All template files can be found in the views folder.
 * Webpack 5 for compiling and bundling the assets
 
