@@ -7,16 +7,16 @@
 ## Installation
 
 1. Checkout this repo or make your own fork (recommended).
-2. Run ``yarn install && yarn build && yarn link``inside the Materia Widget Development Kit. You may also use ``bun install`` and `bun build`.
-3. Run ``yarn start`` or `bun start`
+2. Run ``yarn install && yarn build && yarn link``inside the Materia Widget Development Kit.
+3. Run ``yarn start``
 
 ### Testing a Widget
 
 1. Find a widget to run the MWDK for. Run ``rm -rf node_modules``.
 2. In your `package.json`, enter the GitHub URL for your MWDK development branch. For example, you can use: `"materia-widget-development-kit": "https://github.com/cayb0rg/Materia-Widget-Dev-Kit.git#issue/webpack-5-upgrade"`
-3. Run ``yarn install`` or ``bun install``.
+3. Run ``yarn install``
 4. (Optional) Run ``yarn link materia-widget-development-kit``. This will allow you to make changes to the MWDK without having to reinstall it in your widget.
-5. Run ``yarn start`` or ``bun start``
+5. Run ``yarn start``
 
 ## How MWDK works
 
