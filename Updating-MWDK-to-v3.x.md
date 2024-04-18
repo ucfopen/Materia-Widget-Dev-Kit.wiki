@@ -85,7 +85,7 @@ const entries = {
 }
 ```
 
-Addtionally, you may need to remove the following rules from ``moduleRules``, if applicable: ``rules.loadAndCompileMarkdown`` and``rules.loadAndPrefixCSS``. For more info on the available rules, see the Wiki homepage.
+Addtionally, you may need to remove the following rules from ``moduleRules``, if applicable: ``rules.loadAndCompileMarkdown`` and``rules.loadAndPrefixCSS``. For more info on the available rules, see the [Rules section](https://github.com/ucfopen/Materia-Widget-Dev-Kit/wiki#rules).
 
 ### Changes to CSS
 Either include CSS inside your JS files for Webpack to recognize them, or include them in your `entries` object.
