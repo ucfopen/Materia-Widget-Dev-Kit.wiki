@@ -25,6 +25,7 @@ Additionally, the following entries must be added to the `scripts` section of yo
 "build": "mwdk-build-prod",
 "build-dev": "mwdk-build-dev",
 ```
+What each script does:
 - mwdk-start: This starts the Express server in development mode.
 - mwdk-build-prod: This builds webpack in production mode. See the output in /build folder.
 - mwdk-build-dev: This builds webpack in development mode. See the output in /build folder.
@@ -193,7 +194,9 @@ const customRules = [
 ]
 ```
 
-#### The Default Rules, explained
+#### Default Rules
+Here are the names for each of the default rules and what they do. **You do not need to transfer the code samples into your own code**. They are only here to make it transparent exactly they're doing. See above for how to properly include them.
+
 <details closed>
 <summary>reactLoader</summary>
 <br>
