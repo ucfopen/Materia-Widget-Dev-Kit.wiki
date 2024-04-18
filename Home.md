@@ -363,3 +363,6 @@ Visit the [Developing Materia Widgets](https://ucfopen.github.io/Materia-Docs/de
 ## Updating from MWDK versions < 3.0
 
 Visit [our page detailing the changes](https://github.com/ucfopen/Materia-Widget-Dev-Kit/wiki/Updating-MWDK-to-v3.x) required to implement MWDK v3.x in your widget.
+
+## Troubleshooting
+If you experience issues with setting up the Webpack configuration, we recommend looking at the configuration used by similar widgets.
