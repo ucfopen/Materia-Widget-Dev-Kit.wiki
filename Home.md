@@ -363,10 +363,3 @@ Visit the [Developing Materia Widgets](https://ucfopen.github.io/Materia-Docs/de
 ## Updating from MWDK versions < 3.0
 
 Visit [our page detailing the changes](https://github.com/ucfopen/Materia-Widget-Dev-Kit/wiki/Updating-MWDK-to-v3.x) required to implement MWDK v3.x in your widget.
-
-###  Widget URLs Change
-As of MWDK v3.0.0, you can access your widget using the same urls as Materia. 
-
-Creator: `/mwdk/widgets/1-mwdk/create`
-
-Player: `/mwdk/player/`
