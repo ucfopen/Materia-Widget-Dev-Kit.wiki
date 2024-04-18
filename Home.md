@@ -33,6 +33,307 @@ Additionally, the following entries must be added to the `scripts` section of yo
 
 While both may work, we do not maintain a NPM lockfile (`package-lock.json` or `npm-shrinkwrap.json`) in the repo. Therefore, we recommend using yarn.
 
+## Webpack Config
+The bane of everyone's existence, Webpack. Here's a rundown of what you'll need to compile your widget correctly!
+
+### **Entries**
+
+The entries is an object containing your source files. Each entry is an array of files that make up a page in your widget, such as the player, creator, and score screen. Each entry should list the HTML file first, followed by any JavaScript files and CSS files. This order is essential for Webpack to generate the necessary files. 
+
+<details closed>
+<summary>Example entries object for a React widget</summary>
+<pre><code>const entries = {
+	'player': [
+		path.join(srcPath, 'player.html'),
+		path.join(srcPath, 'player.js'),
+		path.join(srcPath, 'player.scss')
+	],
+	'creator': [
+		path.join(srcPath, 'creator.html'),
+		path.join(srcPath, 'creator.js'),
+		path.join(srcPath, 'creator.scss')
+	],
+	'scoreScreen': [
+		path.join(srcPath, 'scoreScreen.html'),
+		path.join(srcPath, 'scoreScreen.js'),
+		path.join(srcPath, 'scoreScreen.scss')
+	]
+}</code></pre>
+</details>
+
+*NOTE*: If you include CSS files in your React files (e.g. `import './some-component.scss'`), then you don't need to include the CSS file in the entry array.
+
+<details closed>
+<summary>Example entries object for an AngularJS widget</summary>
+<pre><code>const entries = {
+	'creator': [
+		path.join(srcPath, 'creator.html'),
+		path.join(srcPath, 'creator.coffee'),
+		path.join(srcPath, 'creator.scss'),
+	],
+	'player': [
+		path.join(srcPath, 'player.html'),
+		path.join(srcPath, 'player.coffee'),
+		path.join(srcPath, 'player.scss'),
+	],
+	'scorescreen': [
+		path.join(srcPath, 'scorescreen.html'),
+		path.join(srcPath, 'scorescreen.coffee'),
+		path.join(srcPath, 'scorescreen.scss'),
+	]
+}</code></pre>
+</details>
+
+**Can I use the default entries?** Yes! The MWDK does provide default entries; however, we recommend creating your own entries since they will be different depending on the technology stack you're using.
+
+<details closed>
+<summary>What's included in the default entries?</summary>
+<pre><code>const srcPath = path.join(process.cwd(), 'src') + path.sep
+const getDefaultEntries = () => ({
+	'creator': [
+		`${srcPath}creator.html`,
+		`${srcPath}creator.js`,
+		`${srcPath}creator.scss`
+	],
+	'player': [
+		`${srcPath}player.html`,
+		`${srcPath}player.js`,
+		`${srcPath}player.scss`
+	]
+})</code></pre>
+</details>
+
+### **Copy List**
+
+This is an array of _source_ files that we'd like to copy over to the final build. We highly recommend looking at what is already being copied by default (see below) so you don't have to write any additional code.
+```
+// For example, here we get the default copy list from the MWDK and append the assets used by the player and creator guides.
+const widgetWebpack = require('materia-widget-development-kit/webpack-widget')
+const copy = widgetWebpack.getDefaultCopyList()
+const outputPath = path.join(process.cwd(), 'build')
+const copyList = copy.concat([
+	{
+		from: path.join(__dirname, 'src', '_guides', 'assets'),
+		to: path.join(outputPath, 'guides', 'assets'),
+		toType: 'dir'
+	},
+])
+```
+
+<details closed>
+<summary>What's included in the default copy list?</summary>
+<br>
+The MWDK will check to see if these files exist; if so, it will copy them over.
+<pre><code>const defaultCopyList = [
+	{
+		from: `${srcPath}demo.json`,
+		to: `${outputPath}demo.json`,
+	},
+	{
+		from: `${srcPath}install.yaml`,
+		to: outputPath,
+	},
+	{
+		from: `${srcPath}_icons`,
+		to: `${outputPath}img`,
+		toType: 'dir'
+	},
+	{
+		from: `${srcPath}_score`,
+		to: `${outputPath}_score-modules`,
+		toType: 'dir'
+	},
+	{
+		from: `${srcPath}_screen-shots`,
+		to: `${outputPath}img/screen-shots`,
+		toType: 'dir'
+	},
+	{
+		from: `${srcPath}_screen-shots`,
+		to: `${outputPath}img/screen-shots`,
+		toType: 'dir'
+	}
+]</code></pre>
+</details>
+
+### **Rules**
+
+Also known as webpack loaders, these define what to do with your files.
+
+How to grab the default rules:
+
+```
+const rules = widgetWebpack.getDefaultRules()
+```
+
+How to append a custom loader:
+
+```
+const myCustomLoader = {
+	// do something!
+}
+const customRules = [
+	...rules,
+	myCustomLoader
+]
+```
+
+If you wanted to include only a few of the default rules:
+
+```
+const customRules = [
+	rules.reactLoader,
+        rules.loadHTMLAndReplaceMateriaScripts,
+	rules.loadAndPrefixSASS,
+	rules.copyImages,
+	myCustomLoader
+]
+```
+
+#### The Default Rules, explained
+<details closed>
+<summary>reactLoader</summary>
+<br>
+The React Loader uses [Babel](https://babeljs.io/). This loader finds any .js and .jsx files and converts them to JavaScript that all browsers will understand.
+<pre><code>reactLoader: {
+	test: /\.(js|jsx)$/,
+	exclude: /node_modules/,
+	use: {
+		loader: 'babel-loader',
+		options: {
+			presets: [
+				'@babel/preset-env',
+				'@babel/preset-react'
+			]
+		}
+	}
+},
+</code></pre>
+</details>
+
+<details closed>
+<summary>loaderDoNothingToJs</summary>
+This loader is used for processing regular JavaScript files.
+<br>
+<pre><code>loaderDoNothingToJs: {
+	test: /\.js$/i,
+	exclude: /node_modules|_guides|guides/,
+	type: 'javascript/auto'
+},
+</code></pre>
+</details>
+
+<details closed>
+<summary>loaderCompileCoffee</summary>
+This loader process coffee files by translating them to JS.
+<br>
+<pre><code>loaderCompileCoffee: {
+	test: /\.coffee$/i,
+	exclude: /node_modules/,
+	type: 'javascript/auto',
+	use: [
+		{
+			loader: 'coffee-loader',
+			options: {
+				transpile:{
+					presets: [
+						'@babel/preset-env'
+					]
+				}
+			}
+		}
+	],
+},
+</code></pre>
+</details>
+
+<details closed>
+<summary>copyImages</summary>
+This loader will look at all the images, fonts, etc. in the HTML source files
+<br>
+<pre><code>copyImages: {
+	test: /\.(jpe?g|png|gif|svg|ico|ttf|eot|woff|woff2)$/i,
+	exclude: /node_modules/,
+	type: 'asset/resource',
+	generator: {
+		filename: '[name][ext]'
+	}
+}</pre></code>
+</details>
+
+<details closed>
+<summary>loadHTMLAndReplaceMateriaScripts (<strong>Required</strong>)</summary>
+This loader replaces any materia scripts such as `materia.creatorcore.js` and `materia.enginecore.js` with the ones used by MWDK.
+<br>
+<pre><code>loadHTMLAndReplaceMateriaScripts: {
+	test: /\.html$/i,
+	exclude: /node_modules|_guides|guides/,
+	type: 'asset/source',
+	use: [
+		{
+			loader: 'string-replace-loader',
+			options: { multiple: materiaJSReplacements }
+		},
+	]
+},</pre></code>
+</details>
+
+<details closed>
+<summary>loadAndPrefixSASS</summary>
+This loader will process any SASS/SCSS/CSS files and comes with an autoprefixer which adds any necessary vendor prefixes.
+<br>
+<pre><code>loadAndPrefixSASS: {
+	test: /\.s(a|c)ss|css$/i,
+	exclude: /node_modules\/(?!(materia-widget-development-kit\/templates)\/).*/,
+	use: [
+		{
+			loader: MiniCssExtractPlugin.loader
+		},
+		{
+			loader: "css-loader",
+			options: {
+				url: false,
+				esModule: false
+			},
+		},
+		{
+			// postcss-loader is needed to run autoprefixer
+			loader: 'postcss-loader',
+			options: {
+				postcssOptions: {
+					// add autoprefixer, tell it what to prefix
+					plugins: [
+						require('autoprefixer')({
+							overrideBrowserslist: browserList
+						})
+					],
+				}
+			},
+		},
+		"sass-loader",
+	],
+}</pre></code>
+</details>
+
+### Bring It All Together
+
+Next, create the `options` object that we will pass to the MWDK with the entries, copy list, and rules we defined.
+```
+let options = {
+	entries,
+	copyList,
+	moduleRules
+}
+```
+
+Finally, ~steal~ borrow the webpack config from the MWDK, and pass it the options object we created. Then, expose the config as a module for MWDK to grab and use!
+```
+const widgetWebpack = require('materia-widget-development-kit/webpack-widget')
+let buildConfig = widgetWebpack.getLegacyWidgetBuildConfig(options)
+
+module.exports = buildConfig
+```
+
 ## Starting your widget
 
 Run `yarn start` in the widget's root directory. The widget will be available at `localhost:8118`.
