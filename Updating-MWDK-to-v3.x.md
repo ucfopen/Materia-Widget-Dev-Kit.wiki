@@ -126,3 +126,12 @@ actions/setup-node@v1 => actions/setup-node@v3
 
 For convenience, the current variations of both files are available on the [GitHub Actions](https://github.com/ucfopen/Materia-Widget-Dev-Kit/wiki/Github-Actions) page of the wiki.
 
+
+Widget URLs Change
+
+As of MWDK v3.0.0, the urls for accessing the player and creator have changed. They now use the same urls as Materia.
+
+Creator: /mwdk/widgets/1-mwdk/create
+
+Player: /mwdk/player/
+
