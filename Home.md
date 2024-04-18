@@ -36,6 +36,8 @@ While both may work, we do not maintain a NPM lockfile (`package-lock.json` or `
 ## Webpack Config
 The bane of everyone's existence, Webpack. Here's a rundown of what you'll need to compile your widget correctly!
 
+See [an example configuration for React](https://github.com/ucfopen/Materia-Widget-Dev-Kit/blob/e5a36c9bd8029d564dbb3c8128bf7b99c69a17d8/example-widget-config.js).
+
 ### **Entries**
 
 The entries is an object containing your source files. Each entry is an array of files that make up a page in your widget, such as the player, creator, and score screen. Each entry should list the HTML file first, followed by any JavaScript files and CSS files. This order is essential for Webpack to generate the necessary files. 
@@ -106,8 +108,9 @@ const getDefaultEntries = () => ({
 ### **Copy List**
 
 This is an array of _source_ files that we'd like to copy over to the final build. We highly recommend looking at what is already being copied by default (see below) so you don't have to write any additional code.
+
+How to get the default copy list from the MWDK and append any assets you'd like to copied:
 ```
-// For example, here we get the default copy list from the MWDK and append the assets used by the player and creator guides.
 const widgetWebpack = require('materia-widget-development-kit/webpack-widget')
 const copy = widgetWebpack.getDefaultCopyList()
 const outputPath = path.join(process.cwd(), 'build')
