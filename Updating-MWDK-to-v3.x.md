@@ -129,7 +129,7 @@ For convenience, the current variations of both files are available on the [GitH
 
 ### Widget URLs Change
 
-As of MWDK v3.0.0, the urls for accessing the player and creator have changed. They now use the same urls as Materia.
+As of MWDK v3.0.0, the urls for accessing the player and creator in the MWDK have changed. They now use the same urls as Materia.
 
 Creator: /mwdk/widgets/1-mwdk/create
 
