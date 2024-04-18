@@ -342,11 +342,15 @@ module.exports = buildConfig
 
 ## Starting your widget
 
-Run `yarn start` in the widget's root directory. The widget will be available at `localhost:8118`.
+Run `yarn start` in the widget's root directory. The widget will be hosted at localhost:8118 by default.
 
-To change the port, update `process.env.PORT` by running `export PORT=1234` before `yarn start`. 
+To change the port, you must update `process.env.PORT`:
+1. Run `export PORT=1234`
+2. Run `yarn start` as usual
 
-The default node environment is development. If you wish to change this to production, you may set `process.env.NODE_ENV` in a similar fashion by running `export NODE_ENV=production` before `yarn start`.
+The default node environment is development. If you wish to change this to production, you may set `process.env.NODE_ENV` in a similar fashion:
+1. Run `export NODE_ENV=production` 
+2. Run `yarn start` as usual
 
 ## Installing to Materia
 
