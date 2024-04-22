@@ -34,6 +34,10 @@ What each script does:
 
 While both may work, we do not maintain a NPM lockfile (`package-lock.json` or `npm-shrinkwrap.json`) in the repo. Therefore, we recommend using yarn.
 
+### Included Packages
+
+The MWDK comes with its [own dependencies](https://github.com/ucfopen/Materia-Widget-Dev-Kit/blob/master/package.json), including webpack, babel-loader, and much more. You do not need to add these to your own project's `package.json`. 
+
 ## Webpack Config
 The bane of everyone's existence, Webpack. Here's a rundown of what you'll need to compile your widget correctly!
 
@@ -215,6 +219,7 @@ The React Loader uses [Babel](https://babeljs.io/). This loader finds any .js an
 	}
 },
 </code></pre>
+If you need to define other options for Babel, create a `.babelrc` file.
 </details>
 
 <details closed>
