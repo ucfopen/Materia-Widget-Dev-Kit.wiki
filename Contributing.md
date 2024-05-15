@@ -30,6 +30,7 @@ The MWDK uses the following technologies:
   * `webpack-widget.js` is where the webpack configuration for individual widgets are generated.
     * A HTMLWebpackPlugin is created for every .html file in the widget's entries. This plugin outputs an HTML file with all of the necessary CSS and JS assets. 
     * The MiniCssExtractPlugin is responsible for extracting the CSS from the entries.
+    * All of the default loaders are defined here as well, such as the React loader, Coffee loader, image loaders, etc.
 
 The player, creator, and scorescreen run on the same files as Materia, published in the [Materia widget dependencies package](https://www.npmjs.com/package/materia-widget-dependencies). API Endpoints (calls to `/api/json/*`) are being mocked in express.js. 
 
