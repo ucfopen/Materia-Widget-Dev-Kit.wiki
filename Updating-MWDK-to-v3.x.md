@@ -131,7 +131,15 @@ For convenience, the current variations of both files are available on the [GitH
 
 As of MWDK v3.0.0, the urls for accessing the player and creator in the MWDK have changed. They now use the same urls as Materia.
 
-Creator: /mwdk/widgets/1-mwdk/create
+Old URLs:
 
-Player: /mwdk/player/
+Creator: /mwdk/widgets/1-mwdk/create/(instance_id)
+
+Player: /mwdk/player/(instance_id)
+
+New URLs:
+
+Creator: /mwdk/widgets/1-mwdk/create#instance_id
+
+Player: /preview/(instance_id)
 
