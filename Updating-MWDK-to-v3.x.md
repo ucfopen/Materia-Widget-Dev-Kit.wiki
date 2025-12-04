@@ -116,7 +116,7 @@ node-version: [12.x] => node-version: [18.13.0]
 
 `actions/checkout` references:
 ```
-actions/checkout@v2 => actions/checkout@v5
+actions/checkout@v2 => actions/checkout@v4
 ```
 
 `actions/setup-node` references:
